@@ -32,4 +32,10 @@ enum Prefs {
         get { UserDefaults.standard.object(forKey: "showHUD") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "showHUD") }
     }
+
+    /// Mission Control のラベルに名前を重ねる（試作）
+    static var overlayMissionControl: Bool {
+        get { UserDefaults.standard.object(forKey: "overlayMissionControl") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "overlayMissionControl") }
+    }
 }

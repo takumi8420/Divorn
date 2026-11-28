@@ -10,12 +10,15 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
     var onRequestClose: (() -> Void)?
     /// 名前が変わったとき（メニューバーの表示を直す）
     var onNamesChanged: (() -> Void)?
+    /// Mission Control に名前を重ねる設定が変わったとき
+    var onOverlayChanged: ((Bool) -> Void)?
 
     private let caption = NSTextField(labelWithString: "")
     let field = NameField()
     private let list = NSStackView()
     private let hudCheck = NSButton(checkboxWithTitle: "切り替え時に名前を表示", target: nil, action: nil)
     private let loginCheck = NSButton(checkboxWithTitle: "ログイン時に起動", target: nil, action: nil)
+    private let overlayCheck = NSButton(checkboxWithTitle: "Mission Control に名前を重ねる（試作）", target: nil, action: nil)
     private let warnButton = NSButton(title: "⚠︎ デスクトップの自動並べ替えがオンです", target: nil, action: nil)
 
     private var editingKey: String?
@@ -45,6 +48,8 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
         hudCheck.action = #selector(toggleHUD)
         loginCheck.target = self
         loginCheck.action = #selector(toggleLogin)
+        overlayCheck.target = self
+        overlayCheck.action = #selector(toggleOverlay)
         warnButton.isBordered = false
         warnButton.contentTintColor = .systemOrange
         warnButton.target = self
@@ -60,7 +65,7 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
             separator(),
             listHeader, list,
             separator(),
-            hudCheck, loginCheck, warnButton,
+            hudCheck, overlayCheck, loginCheck, warnButton,
             separator(),
             quit,
         ])
@@ -105,6 +110,7 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
         }
         rebuildList(spaces)
         hudCheck.state = Prefs.showHUD ? .on : .off
+        overlayCheck.state = Prefs.overlayMissionControl ? .on : .off
         loginCheck.state = SMAppService.mainApp.status == .enabled ? .on : .off
         let mru = (UserDefaults(suiteName: "com.apple.dock")?.object(forKey: "mru-spaces") as? Bool) ?? true
         warnButton.isHidden = !mru
@@ -207,6 +213,16 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
 
     @objc private func toggleHUD() {
         Prefs.showHUD = hudCheck.state == .on
+    }
+
+    @objc private func toggleOverlay() {
+        Prefs.overlayMissionControl = overlayCheck.state == .on
+        onOverlayChanged?(Prefs.overlayMissionControl)
+        if Prefs.overlayMissionControl, !Switcher.hasAccessibility(prompt: true) {
+            Alerts.show("アクセシビリティの許可が必要です",
+                        "Mission Control のラベルの位置を読むために使います。システム設定 → プライバシーとセキュリティ → アクセシビリティ で Divorn をオンにしてください。",
+                        openURL: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+        }
     }
 
     @objc private func toggleLogin() {

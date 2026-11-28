@@ -5,6 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let hud = HUD()
     private let panel = PanelController()
     private let popover = NSPopover()
+    private let overlay = MissionControlOverlay()
     private var lastSpaceKey: String?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -35,6 +36,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
         lastSpaceKey = Spaces.current()?.key
         refreshTitle()
+
+        overlay.isEnabled = Prefs.overlayMissionControl
+        overlay.start()
+        panel.onOverlayChanged = { [weak self] on in self?.overlay.isEnabled = on }
     }
 
     // MARK: - デスクトップの変化

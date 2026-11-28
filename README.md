@@ -33,7 +33,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 
 - メニューバーの名前を押すとパネルが開き、いちばん上に今のデスクトップの名前の編集欄が出ます。すぐに打てる状態（日本語も可）なので、打って Enter で保存します（Esc で取り消し）。
 - 一覧の名前を押すとそのデスクトップへ切り替わり、右の鉛筆を押すとそのデスクトップの名前を編集できます。
-- 名前が出るのは Divorn の中（メニューバー・パネル・切り替え時の表示）だけです。Mission Control の上に並ぶ「デスクトップ 1」などの表示は macOS が描いていて、アプリからは変えられません。
+- Mission Control の上に並ぶ「デスクトップ 1」などの表示は macOS が描いていて、アプリからは書き換えられません。代わりに、名前を付けたデスクトップのラベルの上に Divorn の名前を重ねて表示します（試作。アクセシビリティの許可が要ります。パネルの「Mission Control に名前を重ねる」で切れます）。macOS の内部の作りに頼っているので、アップデートで効かなくなることがあります。
 
 ## 初回の設定
 
@@ -59,7 +59,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 ./scripts/build-app.sh
 ```
 
-開発用のビルドを作り、`~/Applications/Divorn.app` に入れて起動します。`project.yml` を変えたら `xcodegen generate` で `Divorn.xcodeproj` を作り直します（このスクリプトは毎回作り直します）。
+開発用のビルドを作り、`~/Applications/Divorn.app` に入れて起動します。キーチェーンに Developer ID があればそれで署名するので、作り直してもアクセシビリティの許可が外れません。`project.yml` を変えたら `xcodegen generate` で `Divorn.xcodeproj` を作り直します（このスクリプトは毎回作り直します）。
 
 配布用の DMG は `bash scripts/release.sh` で作ります（Developer ID 署名・公証）。手順は [AGENTS.md](AGENTS.md) を参照。
 
@@ -73,6 +73,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 | `Sources/Divorn/Panel.swift` | パネルの中身（名前の編集欄・デスクトップの一覧・設定） |
 | `Sources/Divorn/NameField.swift` | 名前の編集欄（⌘C・⌘V などを効かせる） |
 | `Sources/Divorn/Alerts.swift` | 確認のダイアログ |
+| `Sources/Divorn/MissionControlOverlay.swift` | Mission Control のラベルに名前を重ねる（試作） |
 | `project.yml` | XcodeGen の定義（`Divorn.xcodeproj` の元） |
 | `scripts/build-app.sh` | 開発用のビルドとインストール |
 | `scripts/release.sh` | 配布用の DMG と Homebrew の cask を作る |
