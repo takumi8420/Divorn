@@ -83,7 +83,7 @@ echo "sha256: $SHA"
 
 echo "== 7. Homebrew の cask を書き出す"
 sed -e "s/__VERSION__/$VERSION/" -e "s/__SHA256__/$SHA/" -e "s#__REPO__#$REPO#" \
-  packaging/homebrew/divorn.rb.template > "$OUT/divorn.rb"
+  -e '/^#/d' packaging/homebrew/divorn.rb.template > "$OUT/divorn.rb"
 echo "できました: $DMG / $OUT/divorn.rb"
 
 if [[ $PUBLISH == 1 ]]; then

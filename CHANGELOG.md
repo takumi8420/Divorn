@@ -2,6 +2,16 @@
 
 ## 2026-11-28
 
+### Divorn：GitHub で公開し、0.1.0 を公証つきでリリースして Homebrew の tap から入れられるようにする
+
+- **きっかけ**：ユーザーの依頼「進めて」（GitHub に公開のリポジトリと tap を作って最初のリリースまで進めるか、の問いへの答え）
+- **意図・方針**：Macorn と同じく公証した DMG だけを配る。Homebrew は自分の tap（`takumi8420/homebrew-tap`）から入れてもらい、公式の homebrew/cask への申請は人気の基準を満たしてから考える
+
+- 変更 `AGENTS.md` — 公開したリポジトリと tap、新しい版を出す手順を「確定している前提」に移した
+- 変更 `README.md` — brew で入れる手順に、他人の tap の cask を信頼する `brew trust` を足した
+- 変更 `packaging/homebrew/divorn.rb.template` — `brew style` の指摘に合わせ、説明から macOS の語を外し、`depends_on macos: :ventura` にした
+- 変更 `scripts/release.sh` — 書き出す cask から、ひな形の説明のコメントを除くようにした
+
 ### Divorn：Xcode プロジェクトにして、署名・公証つきで配る準備をする
 
 - **きっかけ**：ユーザーの依頼「swiftアプリ化したいです。可能であれば、app store に挙げたいです。無理ならoss かbrew などに公開したいです」と、「memorn やmackorn の状況を把握して適宜本件でも活かして欲しい」

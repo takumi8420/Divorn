@@ -12,7 +12,9 @@
 **Install:** download the signed and notarized DMG from [Releases](https://github.com/takumi8420/Divorn/releases), or with Homebrew:
 
 ```bash
-brew install --cask takumi8420/tap/divorn
+brew tap takumi8420/tap
+brew trust --cask takumi8420/tap/divorn   # recent Homebrew asks you to trust casks from third-party taps
+brew install --cask divorn
 ```
 
 The app is in Japanese.

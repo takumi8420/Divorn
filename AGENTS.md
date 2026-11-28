@@ -29,7 +29,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、メニ�
 | `Resources/Info.plist` | Info.plist（メニューバー専用 `LSUIElement`） |
 | `scripts/build-app.sh` | 開発用のビルドを作り、`~/Applications/Divorn.app` を差し替えて起動する |
 | `scripts/release.sh` | 配布用の DMG を作る（Developer ID 署名・公証）。Homebrew の cask も書き出す。出力は `build/release/` |
-| `packaging/homebrew/divorn.rb.template` | Homebrew の cask のひな形（版と sha256 は release.sh が埋める） |
+| `packaging/homebrew/divorn.rb.template` | Homebrew の cask のひな形（版と sha256 は release.sh が埋める）。公開している cask は tap のリポジトリ `takumi8420/homebrew-tap`（手元では `../homebrew-tap`）の `Casks/divorn.rb` |
 | `LICENSE` | MIT ライセンスの本文 |
 | `build/` | ビルドの出力（git 管理外） |
 
@@ -45,13 +45,14 @@ Mac のデスクトップ（操作スペース）に名前を付けて、メニ�
   - Homebrew 5.0 から署名のない cask は非推奨で、Gatekeeper を通らない cask は公式から外される予定のため、公証は必須とする
   - 公式の Homebrew（homebrew/cask）への申請は、人気の基準を満たしてから考える
   - 配布用はユニバーサル（arm64・x86_64）にする
+  - リポジトリは公開の https://github.com/takumi8420/Divorn 、tap は公開の https://github.com/takumi8420/homebrew-tap （どちらも 2026-11-28 に作成。根拠：ユーザーの依頼「進めて」）。最近の Homebrew は他人の tap の cask を `brew trust` するまで読み込まないので、README の手順に入れてある
+  - 新しい版の公開：`project.yml` の `MARKETING_VERSION`（と `CURRENT_PROJECT_VERSION`）を上げて `bash scripts/release.sh --publish` を実行すると、公証した DMG が GitHub のリリース `v<版>` に上がる。そのあと `build/release/divorn.rb` を `../homebrew-tap/Casks/divorn.rb` へ写し、tap のリポジトリで commit・push する
 - **ソースは MIT ライセンスの OSS にする**（Macorn にそろえる）。「Divorn」の名前はライセンスの対象外（README に明記）
 - **技術は Swift・AppKit、外部のライブラリは使わない**。対応は macOS 13 以降
 - **デスクトップの切り替えは、システム設定の「デスクトップ N へ切り替え」のショートカットをキー入力として送る**（公開 API がないため）。アクセシビリティの許可が要る
 
 ### まだ決めていないこと
 
-- GitHub のリポジトリ（`takumi8420/Divorn`）と tap のリポジトリ（`takumi8420/homebrew-tap`）の作成。作るまで、README の Releases と brew の案内はまだ使えない
 - アプリのアイコン
 - LP やサポートのページを macorn.app の中に置くかどうか（Memorn は `/memorn/` に置いている）
 - 自動の更新の確認（Macorn は LP の `version.json` を見ている）
