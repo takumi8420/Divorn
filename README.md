@@ -29,6 +29,11 @@ Licensed under the [MIT License](LICENSE). The name "Divorn" is not covered by t
 
 Mac のデスクトップ（操作スペース）に名前を付けて、今いるデスクトップの名前をメニューバーに表示するアプリ。
 
+## 使い方
+
+- メニューバーの名前を押すと、いちばん上に今のデスクトップの名前の編集欄が出ます。すぐに打てる状態なので、打って Enter で保存します（Esc で取り消し）。
+- ほかのデスクトップの名前は「ほかのデスクトップの名前を変更」から変えられます。
+
 ## 初回の設定
 
 1. **自動並べ替えをオフ**：システム設定 → デスクトップとDock → Mission Control →
@@ -63,7 +68,8 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 | `Sources/Divorn/NameStore.swift` | 名前と設定の保存 |
 | `Sources/Divorn/Switcher.swift` | ショートカット送信による切り替え |
 | `Sources/Divorn/HUD.swift` | 切り替え時の名前表示 |
-| `Sources/Divorn/AppDelegate.swift` | メニューバーとメニュー |
+| `Sources/Divorn/AppDelegate.swift` | メニューバーとメニュー（先頭の名前の編集欄を含む） |
+| `Sources/Divorn/NameField.swift` | メニューの中の編集欄（⌘C・⌘V などを効かせる） |
 | `project.yml` | XcodeGen の定義（`Divorn.xcodeproj` の元） |
 | `scripts/build-app.sh` | 開発用のビルドとインストール |
 | `scripts/release.sh` | 配布用の DMG と Homebrew の cask を作る |

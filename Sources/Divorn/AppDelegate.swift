@@ -1,10 +1,14 @@
 import AppKit
 import ServiceManagement
 
-final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTextFieldDelegate {
     private var statusItem: NSStatusItem!
     private let hud = HUD()
     private var lastSpaceKey: String?
+    // メニューを開いている間の、名前の編集欄とその対象
+    private var nameField: NSTextField?
+    private var editingSpaceKey: String?
+    private var nameEditCancelled = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -49,6 +53,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.removeAllItems()
         let spaces = Spaces.all()
 
+        // いちばん上に、今のデスクトップの名前の編集欄を置く（開いたらすぐ打てる）
+        if let current = spaces.first(where: \.isCurrent) {
+            menu.addItem(makeNameFieldItem(for: current))
+            menu.addItem(.separator())
+        }
+
         let header = NSMenuItem(title: "デスクトップ", action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
@@ -70,11 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let rename = NSMenuItem(title: "このデスクトップの名前を変更…", action: #selector(renameCurrent), keyEquivalent: "r")
-        rename.target = self
-        menu.addItem(rename)
-
-        let renameOther = NSMenuItem(title: "名前を変更", action: nil, keyEquivalent: "")
+        let renameOther = NSMenuItem(title: "ほかのデスクトップの名前を変更", action: nil, keyEquivalent: "")
         let sub = NSMenu()
         for space in spaces where !space.isFullscreen {
             let item = NSMenuItem(title: "\(space.desktopNumber ?? 0).  \(NameStore.name(for: space))",
@@ -108,6 +114,71 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(NSMenuItem(title: "Divorn を終了", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
+    // MARK: - メニューの中の名前の編集欄
+
+    private func makeNameFieldItem(for space: Space) -> NSMenuItem {
+        let container = NSView(frame: NSRect(x: 0, y: 0, width: 280, height: 58))
+
+        let caption = NSTextField(labelWithString: space.desktopNumber.map { "デスクトップ \($0) の名前" } ?? "このデスクトップの名前")
+        caption.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        caption.textColor = .secondaryLabelColor
+        caption.frame = NSRect(x: 14, y: 34, width: 252, height: 16)
+
+        let field = NameField(frame: NSRect(x: 14, y: 8, width: 252, height: 24))
+        field.stringValue = NameStore.name(for: space)
+        field.placeholderString = NameStore.defaultName(for: space)
+        field.bezelStyle = .roundedBezel
+        field.focusRingType = .default
+        field.target = self
+        field.action = #selector(nameFieldSubmitted(_:))
+        field.delegate = self
+
+        container.addSubview(caption)
+        container.addSubview(field)
+
+        nameField = field
+        editingSpaceKey = space.key
+        nameEditCancelled = false
+
+        let item = NSMenuItem()
+        item.view = container
+        return item
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        // メニューのウィンドウができてから、編集欄にカーソルを置いて全体を選ぶ
+        // （そのまま打てば置き換わる）
+        DispatchQueue.main.async { [weak self] in
+            guard let field = self?.nameField, let window = field.window else { return }
+            window.makeFirstResponder(field)
+            field.currentEditor()?.selectAll(nil)
+        }
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        // Enter を押さずに閉じても、打った名前は保存する（Esc のときだけ保存しない）
+        commitNameField()
+    }
+
+    @objc private func nameFieldSubmitted(_ sender: NSTextField) {
+        commitNameField()
+        statusItem.menu?.cancelTracking()
+    }
+
+    private func commitNameField() {
+        defer {
+            nameField = nil
+            editingSpaceKey = nil
+            nameEditCancelled = false
+        }
+        guard let field = nameField, let key = editingSpaceKey, !nameEditCancelled,
+              let space = Spaces.all().first(where: { $0.key == key }) else { return }
+        if field.stringValue != NameStore.name(for: space) {
+            NameStore.setName(field.stringValue, for: space)
+        }
+        refreshTitle()
+    }
+
     // MARK: - アクション
 
     @objc private func switchToSpace(_ sender: NSMenuItem) {
@@ -132,9 +203,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    @objc private func renameCurrent() {
-        guard let space = Spaces.current() else { return }
-        rename(space)
+    // Esc で閉じたときは、打った名前を保存しない
+    func control(_ control: NSControl, textView: NSTextView, doCommandBy commandSelector: Selector) -> Bool {
+        if commandSelector == #selector(NSResponder.cancelOperation(_:)) {
+            nameEditCancelled = true
+            statusItem.menu?.cancelTracking()
+            return true
+        }
+        return false
     }
 
     @objc private func renameFromMenu(_ sender: NSMenuItem) {
