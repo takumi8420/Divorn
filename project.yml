@@ -1,0 +1,38 @@
+# XcodeGen の定義。変更したら `xcodegen generate` で Divorn.xcodeproj を作り直す
+name: Divorn
+options:
+  bundleIdPrefix: app.divorn
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+targets:
+  Divorn:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Divorn
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.divorn.Divorn
+        PRODUCT_NAME: Divorn
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        # 公証（notarization）に必須
+        ENABLE_HARDENED_RUNTIME: YES
+        # 普段の開発ビルドは簡易署名（-）
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        # 配布用（Developer ID・チーム Q9Q29NW29B）の署名は scripts/release.sh が上書きする
+        COMBINE_HIDPI_IMAGES: YES
+      configs:
+        # 配布用は Apple シリコンと Intel の両方で動くユニバーサルにする
+        Release:
+          ARCHS: "arm64 x86_64"
+          ONLY_ACTIVE_ARCH: NO

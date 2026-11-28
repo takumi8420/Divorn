@@ -1,0 +1,19 @@
+# Homebrew の cask のひな形。scripts/release.sh が版と sha256 を埋めて build/release/divorn.rb に書き出す。
+# 置き場は tap のリポジトリ（例: takumi8420/homebrew-tap の Casks/divorn.rb）。
+cask "divorn" do
+  version "__VERSION__"
+  sha256 "__SHA256__"
+
+  url "https://github.com/__REPO__/releases/download/v#{version}/Divorn-#{version}.dmg"
+  name "Divorn"
+  desc "Name your macOS desktops (Spaces) and show the current one in the menu bar"
+  homepage "https://github.com/__REPO__"
+
+  depends_on macos: ">= :ventura"
+
+  app "Divorn.app"
+
+  uninstall quit: "app.divorn.Divorn"
+
+  zap trash: "~/Library/Preferences/app.divorn.Divorn.plist"
+end

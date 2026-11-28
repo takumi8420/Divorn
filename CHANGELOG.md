@@ -1,0 +1,25 @@
+# 変更履歴
+
+## 2026-11-28
+
+### Divorn：Xcode プロジェクトにして、署名・公証つきで配る準備をする
+
+- **きっかけ**：ユーザーの依頼「swiftアプリ化したいです。可能であれば、app store に挙げたいです。無理ならoss かbrew などに公開したいです」と、「memorn やmackorn の状況を把握して適宜本件でも活かして欲しい」
+- **意図・方針**：非公開の API を使うので App Store には出さず、Macorn と同じ Developer ID 署名・公証の流れで DMG を作り、GitHub のリリースと Homebrew の自分の tap で配る。指示書・変更履歴の形は Macorn・Memorn にそろえた
+
+- 追加 `project.yml`・`Divorn.xcodeproj` — XcodeGen で Xcode プロジェクトにした（Hardened Runtime を有効、配布用はユニバーサル）。それまでの Swift Package（`Package.swift`）は削除
+- 変更 `Resources/Info.plist` — バンドル ID を `app.divorn.Divorn` に、版を Xcode の設定から入れるようにした
+- 変更 `scripts/build-app.sh` — xcodebuild で作るようにした
+- 追加 `scripts/release.sh` — Macorn の release.sh をもとに、Developer ID 署名・DMG・公証・Homebrew の cask の書き出し・GitHub のリリースへの公開（`--publish`）を行う
+- 追加 `packaging/homebrew/divorn.rb.template` — Homebrew の cask のひな形
+- 追加 `LICENSE` — MIT ライセンス
+- 追加 `AGENTS.md`・`CLAUDE.md`・`CHANGELOG.md` — 指示書と変更履歴
+- 変更 `README.md` — 冒頭に英語の紹介、インストールの方法、App Store に出さない理由を書いた
+
+### Divorn：デスクトップに名前を付けるメニューバーのアプリを作る
+
+- **きっかけ**：ユーザーの質問「デスクトップの名前は変えられますか？」に標準ではできないと答えたところ、「mac 用のアプリとして自前で開発したい」との依頼。機能はユーザーが選んだ4つ（メニューバーに名前・メニューから切り替え・切り替え時に名前を表示・ログイン時に起動）
+- **意図・方針**：WhichSpace・Spaceman と同じく CoreGraphics の非公開関数で今のデスクトップを知り、名前は再起動しても変わらない uuid に紐づけて保存する。切り替えは公開 API がないので、システム設定のショートカットを送る
+
+- 追加 `Sources/Divorn/` — メニューバー（`AppDelegate.swift`）、デスクトップの検出（`Spaces.swift`）、名前の保存（`NameStore.swift`）、切り替え（`Switcher.swift`）、切り替え時の表示（`HUD.swift`）
+- 追加 `README.md` — 使い方と初回の設定

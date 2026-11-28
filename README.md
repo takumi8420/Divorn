@@ -1,0 +1,68 @@
+# Divorn
+
+**Name your macOS desktops (Spaces) and always see which one you're on.** Divorn lives in the menu bar and shows the name of the current desktop — "Work", "Research", "Chat" instead of "Desktop 3".
+
+- Shows the current desktop's name in the menu bar
+- Switch to any desktop from the menu
+- Briefly shows the name in the middle of the screen when you switch (can be turned off)
+- Names stick to each desktop, even after you reorder them or restart
+- Launch at login (optional)
+- No third-party dependencies (Swift, AppKit). macOS 13 or later, Apple silicon and Intel
+
+**Install:** download the signed and notarized DMG from [Releases](https://github.com/takumi8420/Divorn/releases), or with Homebrew:
+
+```bash
+brew install --cask takumi8420/tap/divorn
+```
+
+The app is in Japanese.
+
+**Build from source:** open `Divorn.xcodeproj` in Xcode 26 or later and press ⌘R. Debug builds are ad-hoc signed, so no Apple developer account is needed. The project is generated from `project.yml` by [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+**Why not the Mac App Store?** macOS has no public API that tells an app which desktop is active, so Divorn uses private CoreGraphics functions (as WhichSpace and Spaceman do). The App Store doesn't allow that.
+
+Licensed under the [MIT License](LICENSE). The name "Divorn" is not covered by the license; please don't use it when you distribute your own builds or forks.
+
+---
+
+Mac のデスクトップ（操作スペース）に名前を付けて、今いるデスクトップの名前をメニューバーに表示するアプリ。
+
+## 初回の設定
+
+1. **自動並べ替えをオフ**：システム設定 → デスクトップとDock → Mission Control →
+   「最新の使用状況に基づいて操作スペースを自動的に並べ替える」をオフ。オンのままだとメニューに ⚠︎ が出ます。
+2. **切り替えのショートカットを有効にする**（メニューから切り替えるときに必要）：
+   システム設定 → キーボード → キーボードショートカット → Mission Control で
+   「デスクトップ 1へ切り替え」「デスクトップ 2へ切り替え」…にチェックを入れる。
+   Divorn はこのショートカットのキー入力を送って切り替えます。
+3. **アクセシビリティの許可**：初めてメニューから切り替えたときに求められます。
+   システム設定 → プライバシーとセキュリティ → アクセシビリティ で Divorn をオン。
+
+## しくみと注意点
+
+- 今いるデスクトップは CoreGraphics の非公開関数（`CGSGetActiveSpace` など）で取得しています。macOS のアップデートで動かなくなる可能性があります。
+- 名前はデスクトップごとの uuid に紐づけて保存します。デスクトップを削除して作り直すと名前は消えます。
+- 開発ビルドは簡易署名なので、作り直すとアクセシビリティの許可が外れることがあります。その場合は一覧から Divorn を削除して追加し直してください。
+- `Divorn.app/Contents/MacOS/Divorn --dump` で、検出したデスクトップの一覧を確認できます。
+
+## 開発
+
+```bash
+./scripts/build-app.sh
+```
+
+開発用のビルドを作り、`~/Applications/Divorn.app` に入れて起動します。`project.yml` を変えたら `xcodegen generate` で `Divorn.xcodeproj` を作り直します（このスクリプトは毎回作り直します）。
+
+配布用の DMG は `bash scripts/release.sh` で作ります（Developer ID 署名・公証）。手順は [AGENTS.md](AGENTS.md) を参照。
+
+| ファイル | 役割 |
+|---|---|
+| `Sources/Divorn/Spaces.swift` | デスクトップ一覧と現在のデスクトップの取得 |
+| `Sources/Divorn/NameStore.swift` | 名前と設定の保存 |
+| `Sources/Divorn/Switcher.swift` | ショートカット送信による切り替え |
+| `Sources/Divorn/HUD.swift` | 切り替え時の名前表示 |
+| `Sources/Divorn/AppDelegate.swift` | メニューバーとメニュー |
+| `project.yml` | XcodeGen の定義（`Divorn.xcodeproj` の元） |
+| `scripts/build-app.sh` | 開発用のビルドとインストール |
+| `scripts/release.sh` | 配布用の DMG と Homebrew の cask を作る |
+| `packaging/homebrew/` | Homebrew の cask のひな形 |
