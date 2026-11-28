@@ -31,8 +31,9 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 
 ## 使い方
 
-- メニューバーの名前を押すと、いちばん上に今のデスクトップの名前の編集欄が出ます。すぐに打てる状態なので、打って Enter で保存します（Esc で取り消し）。
-- ほかのデスクトップの名前は「ほかのデスクトップの名前を変更」から変えられます。
+- メニューバーの名前を押すとパネルが開き、いちばん上に今のデスクトップの名前の編集欄が出ます。すぐに打てる状態（日本語も可）なので、打って Enter で保存します（Esc で取り消し）。
+- 一覧の名前を押すとそのデスクトップへ切り替わり、右の鉛筆を押すとそのデスクトップの名前を編集できます。
+- 名前が出るのは Divorn の中（メニューバー・パネル・切り替え時の表示）だけです。Mission Control の上に並ぶ「デスクトップ 1」などの表示は macOS が描いていて、アプリからは変えられません。
 
 ## 初回の設定
 
@@ -68,8 +69,10 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 | `Sources/Divorn/NameStore.swift` | 名前と設定の保存 |
 | `Sources/Divorn/Switcher.swift` | ショートカット送信による切り替え |
 | `Sources/Divorn/HUD.swift` | 切り替え時の名前表示 |
-| `Sources/Divorn/AppDelegate.swift` | メニューバーとメニュー（先頭の名前の編集欄を含む） |
-| `Sources/Divorn/NameField.swift` | メニューの中の編集欄（⌘C・⌘V などを効かせる） |
+| `Sources/Divorn/AppDelegate.swift` | メニューバーの表示とパネルの開け閉め |
+| `Sources/Divorn/Panel.swift` | パネルの中身（名前の編集欄・デスクトップの一覧・設定） |
+| `Sources/Divorn/NameField.swift` | 名前の編集欄（⌘C・⌘V などを効かせる） |
+| `Sources/Divorn/Alerts.swift` | 確認のダイアログ |
 | `project.yml` | XcodeGen の定義（`Divorn.xcodeproj` の元） |
 | `scripts/build-app.sh` | 開発用のビルドとインストール |
 | `scripts/release.sh` | 配布用の DMG と Homebrew の cask を作る |
