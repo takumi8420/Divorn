@@ -160,7 +160,8 @@ final class MissionControlOverlay {
 
         let bg = NSView()
         bg.wantsLayer = true
-        bg.layer?.backgroundColor = NSColor(white: 0.12, alpha: 0.92).cgColor
+        // 透けると下の「デスクトップ2」などの文字が見えてしまうので、不透明にする
+        bg.layer?.backgroundColor = NSColor(white: 0.12, alpha: 1.0).cgColor
         bg.layer?.cornerRadius = 6
         let field = NSTextField(labelWithString: "")
         field.font = .systemFont(ofSize: 12, weight: .medium)
