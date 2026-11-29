@@ -2,6 +2,16 @@
 
 ## 2026-11-29
 
+### Divorn：Mission Control に名前を重ねる機能から「試作」の表記を外す
+
+- **きっかけ**：ユーザーの依頼「このように試作と書かれているのがよくないので修正して欲しいです」（パネルの切り替えの名前の画面写真つき）
+- **意図・方針**：前提の変更。重ねる表示は試作ではなくふつうの機能として扱う。macOS のアップデートで効かなくなることがある点は、README に書いたまま残す
+
+- 変更 `Sources/Divorn/Panel.swift` — 切り替えの名前を「Mission Control に名前を重ねる」にした
+- 変更 `Sources/Divorn/MissionControlOverlay.swift`・`Sources/Divorn/NameStore.swift` — コメントから「試作」を外した
+- 変更 `README.md`・`AGENTS.md` — 「試作」の表記を外し、前提を書き換えた
+- 変更 `project.yml` — 版を上げ、公証した DMG を GitHub のリリースと Homebrew の tap に出した（ユーザーの依頼「0.1.7 を出して」）
+
 ### Divorn：新しい版が出たらパネルで知らせる
 
 - **きっかけ**：ユーザーの質問「自動でupdate されるようにできないのか？」に、アプリで知らせる形と brew で定期的に更新する形を示し、ユーザーが「アプリで新版を知らせる」を選んだ

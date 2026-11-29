@@ -20,7 +20,7 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
     private let list = NSStackView()
     private let hudCheck = NSButton(checkboxWithTitle: "切り替え時に名前を表示", target: nil, action: nil)
     private let loginCheck = NSButton(checkboxWithTitle: "ログイン時に起動", target: nil, action: nil)
-    private let overlayCheck = NSButton(checkboxWithTitle: "Mission Control に名前を重ねる（試作）", target: nil, action: nil)
+    private let overlayCheck = NSButton(checkboxWithTitle: "Mission Control に名前を重ねる", target: nil, action: nil)
     private let warnButton = NSButton(title: "⚠︎ デスクトップの自動並べ替えがオンです", target: nil, action: nil)
     private let updateButton = NSButton(title: "", target: nil, action: nil)
     private let versionLabel = NSTextField(labelWithString: "")

@@ -1,7 +1,7 @@
 import AppKit
 import ApplicationServices
 
-/// Mission Control の上部に並ぶ「デスクトップ1」などのラベルの上に、Divorn で付けた名前を重ねて表示する（試作）。
+/// Mission Control の上部に並ぶ「デスクトップ1」などのラベルの上に、Divorn で付けた名前を重ねて表示する。
 ///
 /// macOS にはこのラベルを書き換える方法がないため、Dock のアクセシビリティの情報から
 /// 各ラベルの位置と大きさを読み、その真上に自前の小さなウィンドウを置いて覆う。
