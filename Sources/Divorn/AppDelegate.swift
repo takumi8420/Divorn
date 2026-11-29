@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let panel = PanelController()
     private let popover = NSPopover()
     private let overlay = MissionControlOverlay()
+    private let updates = UpdateChecker()
     private var lastSpaceKey: String?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -40,6 +41,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         overlay.isEnabled = Prefs.overlayMissionControl
         overlay.start()
         panel.onOverlayChanged = { [weak self] on in self?.overlay.isEnabled = on }
+
+        // 新しい版が出ていたら、パネルに知らせを出す
+        updates.onChange = { [weak self] in self?.panel.newerVersion = self?.updates.newerVersion }
+        updates.start()
     }
 
     // MARK: - デスクトップの変化

@@ -12,6 +12,8 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
     var onNamesChanged: (() -> Void)?
     /// Mission Control に名前を重ねる設定が変わったとき
     var onOverlayChanged: ((Bool) -> Void)?
+    /// 新しい版の番号（あればパネルに知らせを出す）
+    var newerVersion: String?
 
     private let caption = NSTextField(labelWithString: "")
     let field = NameField()
@@ -20,6 +22,8 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
     private let loginCheck = NSButton(checkboxWithTitle: "ログイン時に起動", target: nil, action: nil)
     private let overlayCheck = NSButton(checkboxWithTitle: "Mission Control に名前を重ねる（試作）", target: nil, action: nil)
     private let warnButton = NSButton(title: "⚠︎ デスクトップの自動並べ替えがオンです", target: nil, action: nil)
+    private let updateButton = NSButton(title: "", target: nil, action: nil)
+    private let versionLabel = NSTextField(labelWithString: "")
 
     private var editingKey: String?
     private var cancelled = false
@@ -55,6 +59,15 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
         warnButton.target = self
         warnButton.action = #selector(openMissionControlSettings)
 
+        updateButton.isBordered = false
+        updateButton.contentTintColor = .systemBlue
+        updateButton.target = self
+        updateButton.action = #selector(openReleases)
+        updateButton.toolTip = "Homebrew で入れた場合は、ターミナルで brew upgrade --cask divorn を実行すると更新できます"
+        versionLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        versionLabel.textColor = .tertiaryLabelColor
+        versionLabel.stringValue = "版 \(UpdateChecker.currentVersion)"
+
         let quit = NSButton(title: "Divorn を終了", target: NSApp, action: #selector(NSApplication.terminate(_:)))
         quit.isBordered = false
         quit.contentTintColor = .secondaryLabelColor
@@ -65,9 +78,9 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
             separator(),
             listHeader, list,
             separator(),
-            hudCheck, overlayCheck, loginCheck, warnButton,
+            hudCheck, overlayCheck, loginCheck, warnButton, updateButton,
             separator(),
-            quit,
+            footer(quit),
         ])
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -88,6 +101,15 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
             list.widthAnchor.constraint(equalToConstant: width - 28),
         ])
         view = root
+    }
+
+    /// 終了のボタンと、今の版の番号を横に並べる
+    private func footer(_ quit: NSButton) -> NSView {
+        let row = NSStackView(views: [quit, NSView(), versionLabel])
+        row.orientation = .horizontal
+        row.translatesAutoresizingMaskIntoConstraints = false
+        row.widthAnchor.constraint(equalToConstant: width - 28).isActive = true
+        return row
     }
 
     private func separator() -> NSView {
@@ -114,6 +136,8 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
         loginCheck.state = SMAppService.mainApp.status == .enabled ? .on : .off
         let mru = (UserDefaults(suiteName: "com.apple.dock")?.object(forKey: "mru-spaces") as? Bool) ?? true
         warnButton.isHidden = !mru
+        updateButton.isHidden = newerVersion == nil
+        updateButton.title = "⬆︎ 新しい版 \(newerVersion ?? "") が出ています"
         view.layoutSubtreeIfNeeded()
         preferredContentSize = view.fittingSize
     }
@@ -236,6 +260,11 @@ final class PanelController: NSViewController, NSTextFieldDelegate {
             loginCheck.state = SMAppService.mainApp.status == .enabled ? .on : .off
             Alerts.show("ログイン項目を変更できませんでした", error.localizedDescription)
         }
+    }
+
+    @objc private func openReleases() {
+        onRequestClose?()
+        NSWorkspace.shared.open(UpdateChecker.releasesPage)
     }
 
     @objc private func openMissionControlSettings() {

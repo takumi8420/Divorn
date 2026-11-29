@@ -7,6 +7,7 @@
 - Briefly shows the name in the middle of the screen when you switch (can be turned off)
 - Names stick to each desktop, even after you reorder them or restart
 - Launch at login (optional)
+- Tells you when a new version is out (checks GitHub Releases once a day; it does not update by itself)
 - No third-party dependencies (Swift, AppKit). macOS 13 or later, Apple silicon and Intel
 
 **Install:** download the signed and notarized DMG from [Releases](https://github.com/takumi8420/Divorn/releases), or with Homebrew:
@@ -34,6 +35,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 - メニューバーの名前を押すとパネルが開き、いちばん上に今のデスクトップの名前の編集欄が出ます。すぐに打てる状態（日本語も可）なので、打って Enter で保存します（Esc で取り消し）。
 - 一覧の名前を押すとそのデスクトップへ切り替わり、右の鉛筆を押すとそのデスクトップの名前を編集できます。
 - Mission Control の上に並ぶ「デスクトップ 1」などの表示は macOS が描いていて、アプリからは書き換えられません。代わりに、各デスクトップのラベルの上に Divorn の名前を重ねて表示します（名前を付けていないデスクトップも、見た目をそろえるため「デスクトップ N」を重ねます）（試作。アクセシビリティの許可が要ります。パネルの「Mission Control に名前を重ねる」で切れます）。macOS の内部の作りに頼っているので、アップデートで効かなくなることがあります。
+- 起動時と1日に1回、GitHub の最新のリリースを確かめ、新しい版が出ていればパネルに「⬆︎ 新しい版 … が出ています」と出します（押すとリリースのページが開きます）。入れ替えは自動ではしないので、Homebrew で入れた場合は `brew upgrade --cask divorn` で更新してください。送るのはリリースの情報を取りに行く要求だけです。
 
 ## 初回の設定
 
@@ -74,6 +76,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 | `Sources/Divorn/NameField.swift` | 名前の編集欄（⌘C・⌘V などを効かせる） |
 | `Sources/Divorn/Alerts.swift` | 確認のダイアログ |
 | `Sources/Divorn/MissionControlOverlay.swift` | Mission Control のラベルに名前を重ねる（試作） |
+| `Sources/Divorn/UpdateChecker.swift` | 新しい版が出ていないか GitHub のリリースを確かめる |
 | `project.yml` | XcodeGen の定義（`Divorn.xcodeproj` の元） |
 | `scripts/build-app.sh` | 開発用のビルドとインストール |
 | `scripts/release.sh` | 配布用の DMG と Homebrew の cask を作る |
