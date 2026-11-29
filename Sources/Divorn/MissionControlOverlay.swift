@@ -106,16 +106,17 @@ final class MissionControlOverlay {
 
         var used = 0
         for ((button, barHeight), space) in zip(buttons, spaces) {
-            // 名前を付けていないデスクトップと、フルスクリーンはそのまま（macOS の表示で十分）
-            guard !space.isFullscreen,
-                  NameStore.name(for: space) != NameStore.defaultName(for: space),
-                  let rect = frame(button), rect.width > 0 else { continue }
+            // 見た目をそろえるため、名前を付けていないデスクトップにも札を被せる
+            guard let rect = frame(button), rect.width > 0 else { continue }
             let label = labelWindow(at: used)
             used += 1
-            // 本物のラベルの文字（「デスクトップ2」など）。隠すのに要る幅を出すのに使う
+            // 本物のラベルの文字（「デスクトップ2」やアプリ名）。隠すのに要る幅を出すのにも使う
             let original = value(button, kAXTitleAttribute) as? String ?? "デスクトップ \(space.desktopNumber ?? 0)"
-            place(label, name: NameStore.name(for: space), original: original,
-                  over: labelRect(for: rect, barHeight: barHeight))
+            // フルスクリーンで名前がないときは、macOS の出すアプリ名をそのまま使う
+            let custom = NameStore.name(for: space) != NameStore.defaultName(for: space)
+            let name = custom ? NameStore.name(for: space) : (space.isFullscreen ? original : NameStore.defaultName(for: space))
+            place(label, name: name, original: original,
+                  over: labelRect(for: rect, barHeight: barHeight), isCurrent: space.isCurrent)
         }
         for i in used..<labels.count { labels[i].orderOut(nil) }
     }
@@ -128,21 +129,34 @@ final class MissionControlOverlay {
             // 畳まれているとき：返ってくる位置はバーの高さぶん上にずれている
             return button.minY < 0 ? button.offsetBy(dx: 0, dy: barHeight) : button
         }
-        return CGRect(x: button.minX, y: button.maxY + 3, width: button.width, height: 20)
+        // サムネイルの下の文字より少し下に置く（ユーザーの依頼で下げた）
+        return CGRect(x: button.minX, y: button.maxY + 6, width: button.width, height: 20)
     }
 
     /// 画面の左上を原点とするアクセシビリティの座標を、AppKit の座標（左下が原点）に直して置く
     /// 札は、自分の名前と本物のラベルの文字の、広いほうに合わせた最小の大きさにする（本物の文字がはみ出さない幅）
-    private func place(_ panel: NSPanel, name: String, original: String, over axRect: CGRect) {
+    /// バーが畳まれているとき、今のデスクトップには macOS が明るい枠を描く。小さな札だと枠がはみ出して
+    /// ずれて見えるので、今のデスクトップだけは枠ごと覆い、明るめの色にして「今いる」ことを示す
+    private func place(_ panel: NSPanel, name: String, original: String, over axRect: CGRect, isCurrent: Bool) {
         guard let field = panel.contentView?.subviews.first as? NSTextField else { return }
         if field.stringValue != name { field.stringValue = name }
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
         let originalWidth = (original as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 13)]).width
-        let width = ceil(max(field.intrinsicContentSize.width, originalWidth) + 14)
-        let height: CGFloat = 20
+        var width = ceil(max(field.intrinsicContentSize.width, originalWidth) + 14)
+        var height: CGFloat = 22
+        let coversHighlight = isCurrent && axRect.height > 22 && axRect.height <= 32
+        if coversHighlight {
+            width = max(width, axRect.width + 20)  // macOS の枠はボタンの枠より左右に 8pt ほど広い
+            height = axRect.height + 4
+        }
         let x = axRect.midX - width / 2
         let y = primaryHeight - axRect.midY - height / 2
         let target = NSRect(x: x, y: y, width: width, height: height)
+        let color = NSColor(white: coversHighlight ? 0.32 : 0.12, alpha: 1.0).cgColor
+        if let layer = panel.contentView?.layer, layer.backgroundColor != color {
+            layer.backgroundColor = color
+            layer.cornerRadius = coversHighlight ? 9 : 6
+        }
         if panel.frame != target { panel.setFrame(target, display: true) }
         if !panel.isVisible { panel.orderFrontRegardless() }
     }
