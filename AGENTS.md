@@ -27,7 +27,10 @@ Mac のデスクトップ（操作スペース）に名前を付けて、メニ�
 | `project.yml` | XcodeGen の定義。`xcodegen generate` で `Divorn.xcodeproj` を作る。`Divorn.xcodeproj` も、ソースから試す人がすぐ開けるように git に入れる |
 | `Sources/Divorn/` | アプリ本体（Swift・AppKit） |
 | `Resources/Info.plist` | Info.plist（メニューバー専用 `LSUIElement`） |
+| `Resources/Divorn.icns` | アプリのアイコン（`scripts/make-icon.sh` で作る。手で直さない） |
+| `Branding/AppIcon/` | アイコンのマスター `divorn-icon.svg` と、各サイズの PNG |
 | `scripts/build-app.sh` | 開発用のビルドを作り、`~/Applications/Divorn.app` を差し替えて起動する |
+| `scripts/make-icon.sh` | アイコンの SVG から各サイズの PNG と `Resources/Divorn.icns` を作る（rsvg-convert と iconutil を使う） |
 | `scripts/release.sh` | 配布用の DMG を作る（Developer ID 署名・公証）。Homebrew の cask も書き出す。出力は `build/release/` |
 | `packaging/homebrew/divorn.rb.template` | Homebrew の cask のひな形（版と sha256 は release.sh が埋める）。公開している cask は tap のリポジトリ `takumi8420/homebrew-tap`（手元では `../homebrew-tap`）の `Casks/divorn.rb` |
 | `LICENSE` | MIT ライセンスの本文 |
@@ -53,11 +56,11 @@ Mac のデスクトップ（操作スペース）に名前を付けて、メニ�
 - **名前の入力はメニューではなくポップオーバーのパネルで行う**（前提の変更 2026-11-28。メニューの中の入力欄では日本語を打てないため。根拠：ユーザーの報告「日本語の入力ができない」）
 - **Mission Control のラベルは書き換えられないので、上に重ねて表示する**（根拠：ユーザーの依頼 2026-11-28「試作してみて」。前提の変更 2026-11-29：試作の扱いをやめ、表示からも「試作」を外した。根拠：ユーザーの依頼「試作と書かれているのがよくないので修正して欲しい」）。Dock のアクセシビリティの情報を読むので、macOS のアップデートで効かなくなることがある
 - **新しい版は、アプリが GitHub の最新のリリース（API の releases/latest）を起動時と1日に1回確かめ、パネルで知らせるだけにする。入れ替えはしない**（根拠：ユーザーの選択 2026-11-29「アプリで新版を知らせる」）。外部のライブラリ（Sparkle など）は使わない。更新は `brew upgrade --cask divorn` か DMG で行ってもらう
+- **アイコンは、Macorn と同じクリーム色の土台に平らな図形で描く。上のメニューバーに名札、下に横に並んだデスクトップ、今いるデスクトップにどんぐり**（根拠：ユーザーの依頼 2026-11-29「アプリのアイコンを作って」）。マスターは `Branding/AppIcon/divorn-icon.svg`
 - 開発用のビルドも Developer ID で署名する（簡易署名だとアクセシビリティの許可が作り直すたびに外れるため）
 
 ### まだ決めていないこと
 
-- アプリのアイコン
 - LP やサポートのページを macorn.app の中に置くかどうか（Memorn は `/memorn/` に置いている）
 
 ---

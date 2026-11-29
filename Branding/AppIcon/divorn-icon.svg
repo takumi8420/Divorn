@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Divorn のアイコン。上のメニューバーに今のデスクトップの名札、下に横に並んだデスクトップ（操作スペース）。
+       今いる真ん中のデスクトップにどんぐりを置き、Macorn・Memorn と同じ「〜orn」の仲間であることを示す -->
+  <defs>
+    <clipPath id="body"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <!-- 土台（macOS のアイコングリッドに合わせた角丸） -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#F6EBD9"/>
+  <g clip-path="url(#body)">
+    <!-- メニューバー -->
+    <rect x="100" y="100" width="824" height="140" fill="#EAD4B2"/>
+    <!-- 左右のデスクトップ（端が切れて、まだ続いていることを示す） -->
+    <rect x="10" y="452" width="270" height="196" rx="32" fill="#E6CDA8"/>
+    <rect x="744" y="452" width="270" height="196" rx="32" fill="#E6CDA8"/>
+  </g>
+  <!-- メニューバーの名札 -->
+  <rect x="352" y="146" width="320" height="58" rx="16" fill="#5C3A1E"/>
+  <rect x="400" y="168" width="224" height="14" rx="7" fill="#FBF3E6"/>
+  <!-- 今いるデスクトップ -->
+  <rect x="316" y="400" width="392" height="300" rx="42" fill="#C9773A"/>
+  <rect x="342" y="426" width="340" height="248" rx="24" fill="#FBF3E6"/>
+  <!-- どんぐり -->
+  <path d="M512 484 q8 -28 32 -36" stroke="#8A5226" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <path d="M440 552 a72 62 0 0 1 144 0 z" fill="#8A5226"/>
+  <path d="M453 552 h118 v14 a59 70 0 0 1 -118 0 z" fill="#E09A55"/>
+</svg>

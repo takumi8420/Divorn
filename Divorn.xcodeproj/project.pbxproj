@@ -11,6 +11,7 @@
 		320AEB60650F27AD29A5B6DC /* NameField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC5E9E007CD1D20FED82348 /* NameField.swift */; };
 		38C6593D17AAC6F7132B48E2 /* Spaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0B3F725D37DD6C06EA6B6E /* Spaces.swift */; };
 		44AF770D90ED4FB66225CA44 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1DC4C84C5FE7038273CAD6 /* main.swift */; };
+		6D7725DBD4ED8A82A98BF3F3 /* Divorn.icns in Resources */ = {isa = PBXBuildFile; fileRef = 7A661F5EF0A2B99CA8BAA7B5 /* Divorn.icns */; };
 		755F1BA2DD8AF7F238A02C80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8740EB73D8139A210942429 /* AppDelegate.swift */; };
 		7F89DC9DD08CC823F9136B21 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F93EFB9844B69C7F8C3085DD /* UpdateChecker.swift */; };
 		8E117CD926B7471AF93D02DE /* MissionControlOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9885C7781CC87EFE96C7364F /* MissionControlOverlay.swift */; };
@@ -26,6 +27,7 @@
 		5E0B3F725D37DD6C06EA6B6E /* Spaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spaces.swift; sourceTree = "<group>"; };
 		694EA09CD0F16BAA65E9C9EE /* NameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameStore.swift; sourceTree = "<group>"; };
 		6F0E8FE8BCBE61F44744873F /* HUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUD.swift; sourceTree = "<group>"; };
+		7A661F5EF0A2B99CA8BAA7B5 /* Divorn.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Divorn.icns; sourceTree = "<group>"; };
 		92C9F7F026797295A6B6B22A /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
 		9885C7781CC87EFE96C7364F /* MissionControlOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionControlOverlay.swift; sourceTree = "<group>"; };
 		A80CB2B4E4C7175F22D325E8 /* Switcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Switcher.swift; sourceTree = "<group>"; };
@@ -36,6 +38,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		48D66DC5DB5A354B408EA8EF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7A661F5EF0A2B99CA8BAA7B5 /* Divorn.icns */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		7CA31841354A0AF749539635 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -47,6 +57,7 @@
 		8F0ED9943AFD8B99065092B3 = {
 			isa = PBXGroup;
 			children = (
+				48D66DC5DB5A354B408EA8EF /* Resources */,
 				A4A2EA7E0FB846276D0445BE /* Sources */,
 				7CA31841354A0AF749539635 /* Products */,
 			);
@@ -86,6 +97,7 @@
 			buildConfigurationList = E71AC83E077239F1E11AF49A /* Build configuration list for PBXNativeTarget "Divorn" */;
 			buildPhases = (
 				BC2152D8DDFF310416F396CB /* Sources */,
+				BE0308D2A094234BC8B97479 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -131,6 +143,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BE0308D2A094234BC8B97479 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D7725DBD4ED8A82A98BF3F3 /* Divorn.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		BC2152D8DDFF310416F396CB /* Sources */ = {
@@ -188,7 +211,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -207,7 +230,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 0.1.7;
+				MARKETING_VERSION = 0.1.8;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -253,7 +276,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -266,7 +289,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 0.1.7;
+				MARKETING_VERSION = 0.1.8;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

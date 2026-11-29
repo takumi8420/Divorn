@@ -7,8 +7,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: 0.1.7
-    CURRENT_PROJECT_VERSION: 8
+    MARKETING_VERSION: 0.1.8
+    CURRENT_PROJECT_VERSION: 9
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
 targets:
@@ -17,6 +17,9 @@ targets:
     platform: macOS
     sources:
       - path: Sources/Divorn
+      # アプリのアイコン（scripts/make-icon.sh で Branding/AppIcon/divorn-icon.svg から作る）
+      - path: Resources/Divorn.icns
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.divorn.Divorn

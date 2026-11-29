@@ -79,5 +79,6 @@ Mac のデスクトップ（操作スペース）に名前を付けて、今い�
 | `Sources/Divorn/UpdateChecker.swift` | 新しい版が出ていないか GitHub のリリースを確かめる |
 | `project.yml` | XcodeGen の定義（`Divorn.xcodeproj` の元） |
 | `scripts/build-app.sh` | 開発用のビルドとインストール |
+| `scripts/make-icon.sh` | アイコンの SVG（`Branding/AppIcon/divorn-icon.svg`）から PNG と `Resources/Divorn.icns` を作る |
 | `scripts/release.sh` | 配布用の DMG と Homebrew の cask を作る |
 | `packaging/homebrew/` | Homebrew の cask のひな形 |
