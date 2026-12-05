@@ -1,5 +1,13 @@
 # 変更履歴
 
+## 2026-12-04
+
+### Divorn：紹介のページ（LP）を macorn.app に作る
+
+- **きっかけ**：konta の質問と依頼「このツールを他の人に紹介する際のサイトはありますか？」→「memorn を参考にしてLP を作成して欲しいです」
+- **意図・方針**：AGENTS.md で決めていなかった「LP を macorn.app の中に置くかどうか」を、Memorn・Donova と同じく `/divorn/` に置く形で決めた（前提の変更）。ページそのものは LP のリポジトリ（`../macorn-site`）の `site/divorn/` に作り、経緯はそちらの CHANGELOG に書いた。2026-12-05 に macorn-site の main へ push して公開した
+- 変更 `AGENTS.md` — 「確定している前提」に LP の置き場を足し、「まだ決めていないこと」を cask の `homepage` の扱いに差し替え、関連リンクに LP を足す
+
 ## 2026-11-29
 
 ### Divorn：アプリのアイコンを作る

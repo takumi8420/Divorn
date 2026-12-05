@@ -59,9 +59,11 @@ Mac のデスクトップ（操作スペース）に名前を付けて、メニ�
 - **アイコンは、Macorn と同じクリーム色の土台に平らな図形で描く。上のメニューバーに名札、下に横に並んだデスクトップ、今いるデスクトップにどんぐり**（根拠：ユーザーの依頼 2026-11-29「アプリのアイコンを作って」）。マスターは `Branding/AppIcon/divorn-icon.svg`
 - 開発用のビルドも Developer ID で署名する（簡易署名だとアクセシビリティの許可が作り直すたびに外れるため）
 
+- **紹介のページ（LP）とサポートは macorn.app の中の `/divorn/`（https://macorn.app/divorn/）に置く**。ソースは LP のリポジトリ（非公開の `takumi8420/macorn-site`、手元では `../macorn-site`）の `site/divorn/`。作りは Memorn のページ（`/memorn/`）に合わせる。機能を足したり変えたりしたら、LP の文面もそろえる（根拠：ユーザーの依頼 2026-12-04「memorn を参考にしてLP を作成して欲しいです」）
+
 ### まだ決めていないこと
 
-- LP やサポートのページを macorn.app の中に置くかどうか（Memorn は `/memorn/` に置いている）
+- Homebrew の cask の `homepage` を LP に変えるかどうか（今は GitHub のリポジトリ）
 
 ---
 
@@ -72,6 +74,7 @@ Mac のデスクトップ（操作スペース）に名前を付けて、メニ�
 ## 関連リンク
 
 - 兄弟のアプリ：Macorn（`../Macorn`、https://github.com/takumi8420/Macorn）、Memorn（`../memorn`）
+- LP：https://macorn.app/divorn/（ソースは `../macorn-site` の `site/divorn/`）
 
 ---
 
